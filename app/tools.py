@@ -129,13 +129,22 @@ def search_graph(query: str) -> str:
         return json.dumps({"error": api_error_message(e.code)}, ensure_ascii=False)
 
 def make_quiz(lecture: int) -> str:
-    """指定した回の用語から1つを選び、確認問題と答えを返す。
+    """指定した回の用語から1つを選び、学習問題と答えを返す。
 
-    「第2回の確認問題を出して」のように、復習用の問題を求められたときに使う。
+    lecture は1〜6の整数。「第2回の学習問題を出して」のように、
+    復習用の問題を求められたときに使う。
     """
-    terms = [term for term in load_glossary() if term["lecture"] == lecture]
+    if not 1 <= lecture <= 6:
+        return "回数は1〜6の範囲で指定してください。"
+
+    glossary = load_glossary()
+    terms = [term for term in glossary if term["lecture"] == lecture]
     if not terms:
-        return f"第{lecture}回の用語が見つかりませんでした。"
+        available = sorted({term["lecture"] for term in glossary})
+        if not available:
+            return f"第{lecture}回の用語が見つかりませんでした。クイズを作れる回はありません。"
+        lectures = "、".join(f"第{number}回" for number in available)
+        return f"第{lecture}回の用語が見つかりませんでした。クイズを作れる回: {lectures}。"
 
     term = random.choice(terms)
     return json.dumps(

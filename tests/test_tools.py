@@ -51,8 +51,23 @@ def test_make_quiz_returns_question_and_answer(monkeypatch):
     }
 
 
-def test_make_quiz_reports_missing_lecture():
-    assert "第0回の用語が見つかりませんでした。" == tools.make_quiz(0)
+def test_make_quiz_rejects_lectures_outside_one_to_six():
+    for lecture in (-1, 0, 7, 99):
+        message = tools.make_quiz(lecture)
+
+        assert message == "回数は1〜6の範囲で指定してください。"
+
+
+def test_make_quiz_accepts_boundary_lectures():
+    for lecture in (1, 6):
+        assert json.loads(tools.make_quiz(lecture))["question"]
+
+
+def test_make_quiz_reports_missing_lecture_even_within_numeric_bounds():
+    message = tools.make_quiz(5)
+
+    assert "第5回の用語が見つかりませんでした。" in message
+    assert "クイズを作れる回:" in message
 
 
 def test_default_question_of_lecture1_is_answerable_from_glossary():
