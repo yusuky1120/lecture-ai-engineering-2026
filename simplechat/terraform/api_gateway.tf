@@ -13,7 +13,7 @@ locals {
 
 resource "aws_api_gateway_rest_api" "chatbot" {
   name        = "${var.project_name}-api"
-  description = "API for Bedrock Converse chatbot"
+  description = "API for Gemini chatbot"
 }
 
 resource "aws_api_gateway_resource" "chat" {

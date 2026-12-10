@@ -24,7 +24,7 @@ output "chat_api_endpoint" {
 }
 
 output "model_id" {
-  description = "Lambda が呼び出す Bedrock のモデル ID"
+  description = "Gemini API で Lambda が呼び出すモデル名"
   value       = var.model_id
 }
 

@@ -17,6 +17,9 @@ allowed_emails = ["you@example.com"]
 # リソース名の接頭辞（同じアカウントに複数デプロイする場合は変える）
 project_name = "simplechat"
 
-# 呼び出す Bedrock のモデル
-model_id = "us.amazon.nova-lite-v1:0"
-# model_id = "us.amazon.nova-micro-v1:0"
+# 呼び出す Gemini API のモデル名
+model_id = "gemini-3.5-flash-lite"
+
+# Gemini API キーを SecretString に保存した Secrets Manager シークレットの ARN
+# API キーそのものは terraform.tfvars や Git に書かない
+gemini_api_key_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:gemini-api-key-REPLACE"
