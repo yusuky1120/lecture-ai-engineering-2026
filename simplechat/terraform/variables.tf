@@ -47,15 +47,19 @@ variable "project_name" {
 }
 
 variable "model_id" {
-  description = "Lambda から呼び出す Bedrock のモデル ID（推論プロファイル ID）"
+  description = "Gemini API で呼び出すモデル名"
   type        = string
-  default     = "us.amazon.nova-lite-v1:0"
+  default     = "gemini-3.5-flash-lite"
 }
 
-# 第 7 回の授業のための一時的な仕組み。最終課題などでは利用不可。
-# 共有のロールは宿題提出期限のあとに消える。
+variable "gemini_api_key_secret_arn" {
+  description = "Gemini API キーを保存した Secrets Manager シークレットの ARN"
+  type        = string
+}
+
+# Bedrock 旧実装用。Gemini の実行経路では使用しない。
 variable "shared_bedrock_role_arn" {
-  description = "このアカウントで Bedrock がまだ使えないときに Lambda が使う、共有の Bedrock のロール（空にすると使わない）"
+  description = "Bedrock 旧実装用の共有ロール（Gemini の実行経路では未使用）"
   type        = string
   default     = "arn:aws:iam::801829805030:role/simplechat-shared-bedrock"
 }
